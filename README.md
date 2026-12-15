@@ -1,4 +1,4 @@
-# SentiVec — Sentiment-Aware Semantic Review Retrieval
+# SentiVec: Sentiment-Aware Semantic Review Retrieval
 
 A semantic search system for IMDb movie reviews that combines sentence embeddings, FAISS vector search, and query-level sentiment inference to retrieve reviews aligned with both a user's meaning and the sentiment expressed in the query.
 
@@ -48,26 +48,9 @@ Streamlit dashboard
 - Source: [Kaggle — IMDb Dataset of 50K Movie Reviews](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews)
 - Expected file: `IMDB Dataset.csv`
 - Expected columns: `review`, `sentiment`
-- Dataset description: 50,000 English-language reviews with positive/negative sentiment labels.
+- Dataset description: 50,000 English-language reviews with sentiment labels.
 
 The dataset is not included in this repository. Download it from Kaggle and place `IMDB Dataset.csv` in the project root, or update `DATASET_PATH` in the notebook to match your local path.
-
-**Dataset licensing:** Kaggle lists the dataset license as “Other (specified in description).” Check the dataset page and its underlying source terms before redistributing the data. This repository does not grant rights to the IMDb review text.
-
-## Repository structure
-
-```text
-SentiVec/
-├── README.md
-├── RESEARCH_NOTES.md
-├── requirements.txt
-├── .gitignore
-├── LICENSE
-├── notebooks/
-│   └── Sentiment_Aware_Review_Finder.ipynb
-└── app/
-    └── app.py
-```
 
 ## Models and components
 
@@ -98,14 +81,12 @@ The notebook evaluates 500 held-out review queries and reports the following res
 | With sentiment | HNSW | 0.3692 | 0.9080 | 0.9054 | 0.1897 | 17.48 ms |
 | With sentiment | IVF-PQ | 0.1276 | 0.7703 | 0.4992 | 0.1038 | 17.51 ms |
 
-These are the values saved in the supplied notebook outputs. They are not presented as independently reproduced or statistically validated results. See [RESEARCH_NOTES.md](RESEARCH_NOTES.md) for evaluation caveats.
-
 ## Run locally
 
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone github.com/RadinJunayed/SentiVec
 cd SentiVec
 ```
 
@@ -143,18 +124,13 @@ The notebook generates the dashboard assets. The Streamlit source is also provid
 streamlit run app/app.py
 ```
 
-The notebook includes an optional ngrok tunnel cell. If you use it, provide your own `NGROK_AUTH_TOKEN` through an environment variable; never commit credentials.
+The notebook includes an optional ngrok tunnel cell. If you use it, provide your own `NGROK_AUTH_TOKEN` through an environment variable.
 
 ## Reproducibility notes
 
 - The notebook uses a stratified 90/10 train/test split with `random_state=42` after basic cleaning and exact duplicate removal.
 - The saved notebook outputs reflect a previous execution environment. Runtime, package versions, and results can differ when rerun.
-- The first run downloads pretrained models from their model repositories.
 - FAISS approximate-index performance depends on index parameters and the environment.
-
-## Citation
-
-Dataset source: Lakshmipathi N., [IMDb Dataset of 50K Movie Reviews](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews). The Kaggle page points to the Large Movie Review Dataset by Maas et al. for further dataset information.
 
 ## License
 
